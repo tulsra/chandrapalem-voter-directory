@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f35"><title>Chandrapalem Voters</title><meta name="description" content="Searchable ward-wise Chandrapalem voter directory."><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="auth.css"><style>[hidden]{display:none!important}</style></head>
+<body>
+  <section id="authView" class="auth-view"><div class="auth-card"><div class="brand-mark auth-mark">చం</div><p class="kicker">PRIVATE VOTER DIRECTORY</p><h1>Welcome</h1><p class="auth-copy">Sign in, or create an account if your phone number has been approved by the administrator.</p><form id="authForm"><label class="auth-label"><span>Phone number</span><div class="phone-field"><select id="countryCode" aria-label="Country code"><option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option><option value="+974">🇶🇦 +974</option></select><input id="authPhone" inputmode="numeric" autocomplete="tel-national" placeholder="Phone number" required></div></label><label class="auth-label"><span>Password</span><input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required></label><p id="authError" class="auth-error" role="alert" hidden></p><button id="signInBtn" class="primary wide" type="submit">Sign in</button><button id="createBtn" class="secondary wide" type="button">Create account</button></form><p class="auth-help">Not approved? Contact the administrator.</p></div></section>
+  <div id="appView" hidden>
+  <header class="app-header"><div class="brand"><div class="brand-mark">చం</div><div><h1>Chandrapalem Voters</h1><p>చంద్రపాలెం · 884 voters · 8 wards</p></div></div><div class="header-actions"><button id="manageUsersBtn" class="ghost" hidden>Users</button><button id="exportBtn" class="ghost">Export</button><button id="signOutBtn" class="ghost">Sign out</button></div></header>
+  <main>
+    <section class="finder" aria-label="Find voters">
+      <div class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Type any part of name, phone, EPIC or house…" aria-label="Search voters" autocomplete="off"></div>
+      <div class="quick-tools">
+        <label class="compact-select"><span>Ward</span><select id="wardSelect"><option value="all">All wards</option><option value="1">Ward 1</option><option value="2">Ward 2</option><option value="3">Ward 3</option><option value="4">Ward 4</option><option value="5">Ward 5</option><option value="6">Ward 6</option><option value="7">Ward 7</option><option value="8">Ward 8</option></select></label>
+        <button id="filterBtn" class="tool-btn" aria-expanded="false">Filters <span id="filterCount" class="count-dot" hidden>0</span></button>
+        <button id="photoToggle" class="tool-btn" aria-pressed="true">Enhanced</button>
+      </div>
+      <div id="filterPanel" class="filter-panel" hidden>
+        <label><span>Call</span><select id="callFilter"><option value="all">Any status</option><option value="need_to_call">Need to call</option><option value="call_done">Call done</option></select></label>
+        <label><span>Settlement</span><select id="settleFilter"><option value="all">Any status</option><option value="need_to_settle">Need to settle</option><option value="settled">Settled</option></select></label>
+        <label><span>Flag</span><select id="flagFilter"><option value="all">All voters</option><option value="flagged">Flagged</option><option value="not_flagged">Not flagged</option></select></label>
+        <label><span>Per page</span><select id="pageSize"><option>24</option><option>48</option><option>96</option></select></label>
+        <button id="clearFilters" class="text-btn">Clear filters</button>
+      </div>
+    </section>
+    <div class="result-row"><strong id="resultCount">884 voters</strong><span id="status">Loading…</span></div>
+    <section id="voterGrid" class="grid" aria-live="polite"></section>
+    <nav class="pagination" aria-label="Pagination"><button id="prevBtn" class="tool-btn">Previous</button><span id="pageInfo">Page 1</span><button id="nextBtn" class="tool-btn">Next</button></nav>
+  </main>
+  <dialog id="editDialog"><form id="contactForm" method="dialog">
+    <div class="dialog-head"><div><p class="kicker">CONTACT DETAILS</p><h2 id="dialogName">Edit voter</h2></div><button value="cancel" class="close" aria-label="Close">×</button></div>
+    <input id="editSerial" type="hidden">
+    <fieldset><legend>Phone numbers</legend><div id="phoneEditor"></div><button id="addPhoneRow" type="button" class="add-phone">＋ Add another number</button></fieldset>
+    <div class="form-grid"><label><span>UPI ID</span><input id="upiId" placeholder="name@bank"></label><label><span>Payee name</span><input id="payeeName" placeholder="Full name"></label></div>
+    <p class="privacy">Saved securely and shared with approved users.</p>
+    <div class="dialog-actions"><button value="cancel" class="tool-btn">Cancel</button><button id="saveContact" value="default">Save</button></div>
+  </form></dialog>
+  <dialog id="usersDialog"><form id="userForm" method="dialog"><div class="dialog-head"><div><p class="kicker">ADMINISTRATION</p><h2>Approved users</h2></div><button id="closeUsersBtn" type="button" class="close" aria-label="Close">×</button></div><div class="user-body"><p class="privacy user-note">Add a phone number here first. That person can then use <strong>Create account</strong>.</p><div class="phone-field"><select id="newUserCountry"><option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option><option value="+974">🇶🇦 +974</option></select><input id="newUserPhone" inputmode="numeric" placeholder="Phone number" required></div><button id="addUserBtn" type="submit" class="primary wide">Approve phone number</button><p id="userMessage" class="auth-error" hidden></p><div id="userList" class="user-list"></div></div></form></dialog>
+  </div>
+  <script src="app.js?v=4" defer></script>
+</body></html>
